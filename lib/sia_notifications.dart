@@ -43,10 +43,8 @@ class _NotificationManager {
 
     if (_overlayEntry == null) {
       _overlayEntry = OverlayEntry(
-        builder: (context) => _NotificationOverlay(
-          manager: this,
-          notifier: _notifier,
-        ),
+        builder: (context) =>
+            _NotificationOverlay(manager: this, notifier: _notifier),
       );
       Overlay.of(context).insert(_overlayEntry!);
     }
@@ -68,7 +66,8 @@ class _NotificationManager {
     _remove(notification);
   }
 
-  List<_NotificationData> get notifications => List.unmodifiable(_notifications);
+  List<_NotificationData> get notifications =>
+      List.unmodifiable(_notifications);
 }
 
 /// Affiche une notification toast en haut à droite de l'écran.
@@ -95,10 +94,7 @@ void afficherNotification(
 }
 
 class _NotificationOverlay extends StatelessWidget {
-  const _NotificationOverlay({
-    required this.manager,
-    required this.notifier,
-  });
+  const _NotificationOverlay({required this.manager, required this.notifier});
 
   final _NotificationManager manager;
   final ValueNotifier<int> notifier;
@@ -115,11 +111,13 @@ class _NotificationOverlay extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             mainAxisSize: MainAxisSize.min,
             children: manager.notifications
-                .map((n) => _NotificationItem(
-                      key: n.key,
-                      data: n,
-                      onDismiss: () => manager.dismiss(n),
-                    ))
+                .map(
+                  (n) => _NotificationItem(
+                    key: n.key,
+                    data: n,
+                    onDismiss: () => manager.dismiss(n),
+                  ),
+                )
                 .toList(),
           );
         },
@@ -213,7 +211,7 @@ class _NotificationItemState extends State<_NotificationItem>
                     borderRadius: BorderRadius.circular(8),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color.fromRGBO(0, 0, 0, 0.1),
+                        color: Color.fromRGBO(0, 0, 0, 0.15),
                         blurRadius: 8,
                         offset: Offset(0, 4),
                       ),
